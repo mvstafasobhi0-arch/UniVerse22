@@ -1,0 +1,32 @@
+@charset "UTF-8";
+/* ============================================================
+   UniVerse bidi layer - logical properties, isolation, numerals
+   Imported from uv-foundation.css, so it still rides the one link.
+   Same pixels in Arabic; on the en/ mirror it removes the places
+   where a physical property kept the RTL side.
+   ============================================================ */
+
+/* 1. physical leftovers, converted. Same value, correct side. */
+footer .wrap{padding-inline:var(--uv-gutter,24px)}
+.fmenu a.on{border-inline-color:var(--c-bark-200)}
+
+/* 2. Latin runs: isolate, so a value can never reorder around its
+      Arabic label, and start-align on LTR pages instead of right. */
+.latin,.em,.en,td.c,td.h,bdi{unicode-bidi:isolate}
+[dir=ltr] .meta-row>.v.latin,
+[dir=ltr] .pf-c dd.latin,
+[dir=ltr] .dcard .ln .em{text-align:left}
+
+/* 3. Numerals. Western digits, tabular wherever they sit in a
+      column or change while you watch, so nothing shifts width.
+      Plain selectors, not :where(), because a font shorthand elsewhere
+      resets font-variant-numeric and zero specificity loses to it. */
+.yr,.cnt,.num,.n,.stat b,.fig b,.ms b,time,
+table td,table th,.pf-c dd,.meta-row .v,.dcard .ln .em,#appnum{font-variant-numeric:tabular-nums}
+
+/* 4. Directional icons. Glyphs are set per language (left arrow in
+      Arabic, right arrow in English) and the arrow SVGs are mirrored
+      by [dir=ltr] rules in v11.css. This class is the opt-in for any
+      icon added later: it flips, and nothing else does. */
+[dir=ltr] .i-dir{transform:scaleX(-1)}
+[dir=rtl] .i-dir-rtl{transform:scaleX(-1)}

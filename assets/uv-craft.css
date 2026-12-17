@@ -1,0 +1,486 @@
+/* ==========================================================================
+   uv-craft.css — kb13 detail layer (loaded LAST on every page)
+   --------------------------------------------------------------------------
+   One file, six jobs: type scale, vertical rhythm, interaction states,
+   accessibility, page furniture, image/CLS hygiene.
+
+   To revert: delete the single <link rel="stylesheet" href="assets/uv-craft.css">
+   at the end of each page (and assets/uv-craft.js). Nothing else in the
+   build depends on this file; every rule here is additive.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. TOKENS — one scale, referenced by everything below.
+      Spacing is a 4px grid: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 80.
+      Type is a 1.25-ish ladder: 12.5 / 14 / 15 / 18 / 18.5 / 21 / 24 / 34 / 44.
+   -------------------------------------------------------------------------- */
+html body{
+  --uv-s1:4px;  --uv-s2:8px;  --uv-s3:12px; --uv-s4:16px; --uv-s5:24px;
+  --uv-s6:32px; --uv-s7:48px; --uv-s8:72px; --uv-s9:96px;
+  --uv-t-cap:12.5px; --uv-t-meta:14px; --uv-t-ui:15px; --uv-t-body:18px;
+  --uv-t-h4:18.5px; --uv-t-lead:22px; --uv-t-h3:26px; --uv-t-h2:40px; --uv-t-h1:48px;
+  --uv-lh-body:1.7; --uv-lh-head:1.24;
+  --uv-radius:12px;
+  --uv-focus:#ffffff;                 /* ring core: visible on dark photos */
+  --uv-focus-halo:rgba(38,23,18,.92); /* halo: visible on light paper */
+  --uv-ring:0 0 0 5.5px var(--uv-focus-halo);
+  --uv-ease:cubic-bezier(.22,.61,.21,1);
+  --uv-t-fast:160ms; --uv-t-mid:260ms;
+}
+@media (max-width:760px){
+  html body{
+    --uv-s8:48px; --uv-s9:56px;
+    --uv-t-h2:28px; --uv-t-h3:21px; --uv-t-h4:17px; --uv-t-lead:20px;
+    --uv-t-body:17px; --uv-t-ui:14.5px; --uv-t-meta:13.5px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. TYPE SCALE — restore the gap between page title, section title and
+      sub-head that the layered build had flattened (h2 was 43px against a
+      46px h1, h4 was 15.5px, smaller than body copy).
+   -------------------------------------------------------------------------- */
+html body h2,
+html body .h2x,
+html body .sec h2,
+html body .phead h2,
+html body .shead h2,
+html body .sec-h h2,
+html body .figs-h h2{
+  font-size:var(--uv-t-h2)!important;
+  line-height:var(--uv-lh-head)!important;
+  letter-spacing:-.012em!important;
+  font-weight:700!important;
+}
+html body h3,
+html body .pg h3,
+html body .rc-card b{
+  font-size:var(--uv-t-h3)!important;
+  line-height:1.38!important;
+  letter-spacing:0!important;
+  font-weight:600!important;
+}
+html body h4{font-size:var(--uv-t-h4)!important;line-height:1.42!important;letter-spacing:0!important;font-weight:700!important}
+
+/* page titles: one clear step above section titles (was 46px against a 40px h2) */
+html body section.phead h1,
+html body .phead h1{
+  font-size:54px!important;
+  line-height:1.14!important;
+  letter-spacing:-.014em!important;
+}
+html[lang="ar"] body section.phead h1,
+html[lang="ar"] body .phead h1{
+  line-height:1.32!important;
+  letter-spacing:0!important;
+}
+@media (max-width:760px){
+  html body section.phead h1,
+  html body .phead h1{font-size:30px!important;line-height:1.2!important}
+  html[lang="ar"] body section.phead h1,
+  html[lang="ar"] body .phead h1{line-height:1.36!important}
+}
+
+/* Arabic gets its own leading: no tracking (it breaks the joins), looser lines */
+html[lang="ar"] body h2,html[lang="ar"] body .h2x,html[lang="ar"] body .sec h2,
+html[lang="ar"] body .phead h2,html[lang="ar"] body .shead h2,html[lang="ar"] body .figs-h h2{
+  line-height:1.36!important;letter-spacing:0!important;
+}
+html[lang="ar"] body h3,html[lang="ar"] body h4{line-height:1.5!important;letter-spacing:0!important}
+html[lang="ar"] body p,html[lang="ar"] body li,html[lang="ar"] body dd{line-height:1.82!important}
+html[lang="ar"] body .lede,html[lang="ar"] body .lede3{line-height:1.78!important}
+
+/* UI text: buttons, tabs, chips, nav and form controls share one size */
+html body .btn,
+html body .btn-fill,
+html body .btn-line,
+html body .btn-sm,
+html body .srch-go,
+html body .btn-login,
+html body .sicon,
+html body .pf-act button,
+html body .u-a11y button{
+  font-size:var(--uv-t-ui)!important;
+  line-height:1.2!important;
+  letter-spacing:0!important;
+}
+/* the hero pair keeps the kb12 sizes: that composition was signed off */
+html body .hcta{letter-spacing:0!important}
+
+/* meta rows, captions, breadcrumb: one step under body, never under 13px */
+html body .crumb,
+html body .nmeta,
+html body .cap,
+html body small,
+html body .nf-crumb{font-size:var(--uv-t-meta)!important;line-height:1.6!important}
+html body .sysno,
+html body .kick2,
+html body .ovl{font-size:var(--uv-t-cap)!important;line-height:1.5!important}
+html[lang="en"] body .sysno,
+html[lang="en"] body .kick2{letter-spacing:.14em!important}
+html[lang="ar"] body .sysno,
+html[lang="ar"] body .kick2{letter-spacing:0!important}
+
+/* figures and table numbers line up */
+html body table,
+html body .num,
+html body .figs b,
+html body .st2 b,
+html body .jr-st b,
+html body [data-count]{font-variant-numeric:tabular-nums}
+
+/* --------------------------------------------------------------------------
+   3. VERTICAL RHYTHM — one section cadence, one head block, one card padding.
+   -------------------------------------------------------------------------- */
+html body section.pg,
+html body section.sec,
+html body section.fsec,
+html body section.dates,
+html body section.steps,
+html body section.req,
+html body section.fees,
+html body section.sch,
+html body section.faq,
+html body section.trk,
+html body section.sys,
+html body section.evts{
+  padding-block:var(--uv-s9);
+}
+html body section.cta-band{padding-block:var(--uv-s8)}
+
+/* section head: eyebrow -> title -> lede, always the same two gaps */
+html body :is(.kick2,.sysno,.ovl,.shead .ovl){margin-bottom:var(--uv-s3)}
+html body :is(.h2x,.sec-h h2,.shead h2,.figs-h h2){margin-top:0;margin-bottom:var(--uv-s4)}
+html body :is(.lede3,.shead p){margin-top:0;margin-bottom:var(--uv-s6);max-width:70ch}
+
+/* body copy: paragraphs breathe, lists stay tight to their lead-in */
+html body p + p{margin-top:var(--uv-s4)}
+html body p + ul,
+html body p + ol,
+html body p + table,
+html body p + .rc-grid{margin-top:var(--uv-s5)}
+html body li + li{margin-top:var(--uv-s2)}
+
+/* --------------------------------------------------------------------------
+   4. INTERACTION STATES — every control gets hover, active and a focus ring
+      that is visible on paper and on photography alike (white core + dark halo).
+   -------------------------------------------------------------------------- */
+html body :where(a,button,[role="button"],[role="tab"],summary,input,select,textarea,[tabindex]):focus-visible{
+  outline:2.5px solid var(--uv-focus)!important;
+  outline-offset:2px!important;
+  box-shadow:var(--uv-ring)!important;
+  border-radius:inherit;
+  text-decoration:none;
+}
+html body :where(a,button,[role="button"],[role="tab"],summary,input,select,textarea):focus:not(:focus-visible){outline:none!important}
+
+/* links in running text */
+html body .art a,html body .lg a,html body dd a{text-underline-offset:3px;text-decoration-thickness:1px;
+  transition:text-decoration-thickness var(--uv-t-fast) var(--uv-ease),color var(--uv-t-fast) var(--uv-ease)}
+@media (hover:hover){
+  html body .art a:hover,html body .lg a:hover,html body dd a:hover{text-decoration-thickness:2px}
+}
+
+/* buttons: one step darker, 1px lift, no layout shift */
+html body :is(.btn,.btn-fill,.btn-line,.srch-go,.btn-login,.pf-act button,.u-a11y button){
+  transition:background-color var(--uv-t-fast) var(--uv-ease),border-color var(--uv-t-fast) var(--uv-ease),
+    color var(--uv-t-fast) var(--uv-ease),transform var(--uv-t-fast) var(--uv-ease),
+    box-shadow var(--uv-t-fast) var(--uv-ease);
+}
+@media (hover:hover){
+  html body .btn-fill:hover,
+  html body .srch-go:hover,
+  html body .btn-login:hover{transform:translateY(-1px);box-shadow:0 6px 16px -8px rgba(38,23,18,.5)}
+  html body .btn-line:hover{transform:translateY(-1px)}
+}
+html body :is(.btn,.btn-fill,.btn-line,.srch-go,.btn-login):active{transform:translateY(0)!important;box-shadow:none!important}
+html body :is(.btn,button)[disabled],
+html body .is-disabled{opacity:.42!important;cursor:not-allowed!important;transform:none!important;box-shadow:none!important}
+
+/* chips, tabs, in-page section map, filter buttons */
+html body :is(.chip,.kbmap a,.pf-chips button,.fltr button,.aud-chip,.uv-chips button,.subnav a){
+  transition:background-color var(--uv-t-fast) var(--uv-ease),border-color var(--uv-t-fast) var(--uv-ease),
+    color var(--uv-t-fast) var(--uv-ease),transform var(--uv-t-fast) var(--uv-ease);
+}
+@media (hover:hover){
+  html body .kbmap a:hover{background:rgba(38,23,18,.06);transform:translateY(-1px)}
+  html body .chip:hover{border-color:currentColor}
+}
+html body .kbmap a:active{transform:translateY(0)}
+
+/* nav: current page is marked in the bar, inside the dropdowns and in the drawer */
+html body .mnav .nl{position:relative;transition:color var(--uv-t-fast) var(--uv-ease)}
+html body .mnav .nl.on,
+html body .mnav .nl.grp-on{color:var(--crim,var(--c-bark-200))}
+html body .mnav .nl.on::after{
+  content:'';position:absolute;inset-inline:0;bottom:-7px;height:2px;border-radius:2px;
+  background:var(--crim,var(--c-bark-200));
+}
+html body .mnav .dd a{position:relative;transition:color var(--uv-t-fast) var(--uv-ease),padding-inline-start var(--uv-t-fast) var(--uv-ease)}
+html body .mnav .dd a[aria-current="page"]{font-weight:800;color:var(--crim,var(--c-bark-200))}
+@media (hover:hover){
+  html body .mnav .dd a:hover{padding-inline-start:4px}
+}
+/* the dropdowns were hover-only; .open is set from the keyboard by uv-craft.js */
+html body .mnav > div.open > .dd,
+html body .mnav > div:focus-within > .dd{opacity:1;visibility:visible;transform:none}
+html body .md-b a.on,html body .md-b a[aria-current="page"]{color:var(--crim,var(--c-bark-200));font-weight:800}
+
+/* form controls: one height, one border, one focus treatment */
+html body :where(input[type="text"],input[type="email"],input[type="tel"],input[type="search"],
+  input[type="number"],input[type="date"],select,textarea){
+  border-radius:var(--uv-radius);
+  transition:border-color var(--uv-t-fast) var(--uv-ease),box-shadow var(--uv-t-fast) var(--uv-ease),background-color var(--uv-t-fast) var(--uv-ease);
+}
+html body :where(input,select,textarea):focus-visible{border-color:var(--crim,var(--c-bark-200))!important}
+html body :where(input,textarea)::placeholder{color:color-mix(in srgb,currentColor 62%,transparent);opacity:1}
+
+/* --------------------------------------------------------------------------
+   5. ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+/* skip link: always the first thing the keyboard meets, never a hidden tab stop */
+html body .skiplink{
+  position:fixed;top:-70px;inset-inline-start:16px;z-index:1200;
+  display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:0 0 10px 10px;
+  font-size:var(--uv-t-ui);font-weight:800;text-decoration:none;
+  transition:top var(--uv-t-fast) var(--uv-ease);
+}
+html body .skiplink:focus-visible,
+html body .skiplink:focus{top:0}
+/* anchor targets clear the sticky masthead */
+html body :target{scroll-margin-top:112px}
+
+/* text over photography: a shadow so titles keep AA on the brightest banner */
+html body .phead h1,
+html body .phead .lede,
+html body .phead .sysno{text-shadow:0 1px 2px rgba(20,12,9,.55),0 8px 28px rgba(20,12,9,.45),0 0 46px rgba(20,12,9,.32)}
+html body .phead .crumb{text-shadow:0 1px 2px rgba(20,12,9,.5)}
+
+/* selection + high-contrast preference */
+html body ::selection{background:rgba(138,20,50,.9);color:#fff}
+@media (prefers-contrast:more){
+  html body{--uv-focus-halo:#000}
+}
+
+/* reduced motion: kill reveal, parallax, count-ups and every transition */
+@media (prefers-reduced-motion:reduce){
+  html body *,html body *::before,html body *::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important;
+  }
+  html body .rv,html body .in,html body [class*="rv-"]{opacity:1!important;transform:none!important}
+  html body .hbg{transform:none!important}
+}
+
+/* --------------------------------------------------------------------------
+   6. PAGE FURNITURE — breadcrumb, back-to-top
+   -------------------------------------------------------------------------- */
+html body .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:var(--uv-s2)}
+html body .crumb a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color var(--uv-t-fast) var(--uv-ease),color var(--uv-t-fast) var(--uv-ease)}
+@media (hover:hover){html body .crumb a:hover{border-bottom-color:currentColor}}
+html body .crumb b{font-weight:700}
+
+/* back to top: out of the tab order until it is actually shown */
+html body #toTop{
+  transition:opacity var(--uv-t-mid) var(--uv-ease),transform var(--uv-t-mid) var(--uv-ease),background-color var(--uv-t-fast) var(--uv-ease);
+}
+html body #toTop:not(.show){visibility:hidden}
+html body #toTop.show{visibility:visible}
+@media (hover:hover){html body #toTop:hover{transform:translateY(-2px)}}
+html body #toTop:active{transform:translateY(0)}
+
+/* --------------------------------------------------------------------------
+   7. IMAGE + CLS HYGIENE
+      width/height attributes are set on every <img> in the build; this keeps
+      them responsive. :where() keeps specificity at 0 so component rules that
+      deliberately set an image height still win.
+   -------------------------------------------------------------------------- */
+html body :where(img[width][height]){height:auto;max-width:100%}
+
+/* kb14: logo keeps its natural aspect ratio everywhere */
+.brand img,.ft-brand img,.in-mark{width:auto!important;object-fit:contain}
+.ft-brand img{height:44px}
+
+/* kb14: program-fee panel empty state reads as deliberate, not an empty box */
+.pfc-r:has(> .pfc-e){display:grid;place-items:center;text-align:center;padding:36px 28px}
+.pfc-e{display:grid;justify-items:center;gap:14px;max-width:32ch;font-size:17px;font-weight:700;line-height:1.85}
+.pfc-e::before{content:"";width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:radial-gradient(circle,rgba(255,255,255,.55) 0 1.6px,transparent 1.7px) 50% 50%/9px 9px}
+
+/* kb15 polish — typographic wrapping and micro-label legibility (additive, no layout change) */
+p, li, .lede, .lead, .uv-p { text-wrap: pretty; }
+span.uv-rk, .tag, .youtag { font-size: 11px; letter-spacing: .01em; }
+
+/* kb15: paperless 3-step flow — stack on phones so Arabic does not break one word per line */
+@media (max-width:640px){
+  .fl-track{grid-template-columns:1fr;gap:14px}
+  .fl-track::before{display:none}
+  .fl{display:grid;grid-template-columns:52px 1fr;column-gap:16px;align-items:center;padding:18px 20px;text-align:start}
+  .fl .n{grid-row:span 2;margin:0}
+  .fl h4{margin-bottom:4px}
+  .fl p{font-size:12.5px;line-height:1.7}
+}
+
+/* kb17 · masthead surface: transparent at the top of the page, solid once scrolled.
+   Measured what sits behind the bar on every page at both widths before choosing text colours:
+   - 62 interior pages, 1440 and 390: the band under the header is light paper (0.87-0.88 luminance),
+     so the bar goes transparent and keeps its existing dark text (bark on paper, ~8:1, AA).
+   - homepages from 1101px up: the mast is position:fixed over the hero photo (0.01-0.06 luminance),
+     so it stays white text over a soft top scrim (~7:1 or better).
+   - homepages below 1101px: the hero sits below the header and the band behind it is light paper,
+     so the text stays dark there. Nothing is white on paper.
+   The .scrolled state is untouched: it still paints the solid bar. */
+html body .mast{transition:background-color .28s var(--uv-ease,ease),box-shadow .28s var(--uv-ease,ease)}
+html body .mast:not(.scrolled){
+  background:transparent!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  box-shadow:none!important;border-bottom-color:transparent!important;
+}
+@media (min-width:1101px){
+  html body:has(#hero.hero-a) .mast:not(.scrolled){
+    background:linear-gradient(to bottom,rgba(18,11,8,.46) 0%,rgba(18,11,8,.20) 62%,rgba(18,11,8,0) 100%)!important;
+  }
+  html body:has(#hero.hero-a) .mast:not(.scrolled) :is(.brand .wm b,.brand .wm span,.mnav .nl,.mnav .nl svg){color:#fff!important}
+  html body:has(#hero.hero-a) .mast:not(.scrolled) .mnav .nl:hover{color:#fff!important}
+  html body:has(#hero.hero-a) .mast:not(.scrolled) .sicon{color:#fff!important;border-color:rgba(255,255,255,.55)!important}
+  html body:has(#hero.hero-a) .mast:not(.scrolled) .sicon svg{stroke:#fff!important}
+  html body:has(#hero.hero-a) .mast:not(.scrolled) .macts .u-lang{color:#fff!important;border-color:rgba(255,255,255,.6)!important}
+  html body:has(#hero.hero-a) .mast:not(.scrolled) .macts .u-lang:hover{background:#fff!important;color:var(--crim,#795547)!important}
+}
+
+/* kb18 · the alumni row holds a single testimonial, so it spans the row
+   instead of sitting in the first of three columns with two empty columns beside it.
+   Only the three-column layout needs this; below 1101px the grid is already one column. */
+@media (min-width:1101px){
+  .al-grid > .al-card:only-child{grid-column:1/-1}
+  .al-grid > .al-card:only-child p,
+  .al-grid > .al-card:only-child q{max-width:78ch}
+}
+
+/* ===== kb26 · footer: smaller, calmer, one grouping (all 64 pages) ===== */
+footer{position:relative;z-index:96}
+footer .ft-top{padding-top:52px;padding-bottom:40px;grid-template-columns:minmax(200px,1.25fr) repeat(3,minmax(0,1fr)) minmax(252px,1.3fr);gap:0 28px;align-items:start}
+footer .ft-brand .un{font-size:12.5px;letter-spacing:.04em;margin-top:8px;opacity:.72}
+footer .ft-brand p{font-size:14.5px!important;line-height:1.75!important;margin-bottom:0;max-width:34ch;opacity:.82}
+footer .ft-brand .b img{width:44px;height:44px}
+footer .ft-col h5{font-size:12px;letter-spacing:.08em;margin-bottom:10px}
+footer .ft-col a{font-size:13.5px;line-height:1.55;padding:4px 0}
+footer .ft-col{padding-top:2px}
+footer .ft-contact li{font-size:14px!important;line-height:1.5!important;margin-bottom:10px;white-space:nowrap!important}
+footer .ft-contact li:first-child{white-space:normal!important}
+footer .ft-contact svg{width:14px;height:14px}
+footer .ft-bot{padding:16px 0}
+footer .ft-bot span,footer .ft-bot nav a{font-size:12.5px}
+footer .ft-bot nav a{padding:4px 0}
+footer .ft-bot nav{gap:22px}
+@media (max-width:900px){
+  footer .ft-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 22px;padding-top:40px;padding-bottom:30px}
+  footer .ft-brand{grid-column:1/-1}
+  footer .ft-brand p{max-width:44ch}
+  footer .ft-col h5{margin-bottom:6px}
+  footer .ft-col a{font-size:13px;line-height:1.5;padding:3px 0}
+  footer .ft-contact{font-size:12.5px!important}
+  footer .ft-contact li{font-size:12.5px!important;margin-bottom:7px;white-space:nowrap!important}
+  footer .ft-contact li:first-child{white-space:normal!important}
+  footer .ft-bot{padding:14px 0}
+  footer .ft-bot .wrap{gap:10px}
+  footer .ft-bot nav{gap:16px;flex-wrap:wrap}
+}
+
+/* ===== kb26 · interior page heads: hierarchy and action sizing ===== */
+.phead h1{letter-spacing:-.018em}
+html[lang="ar"] .phead h1{letter-spacing:0}
+.phead .lede{max-width:62ch;line-height:1.68}
+.phead .cta .btn{font-size:15.5px!important;padding:15px 26px!important}
+@media (max-width:760px){
+  section.phead.phead h1{font-size:34px!important;line-height:1.22!important}
+  section.phead.phead .lede.lede{font-size:16.5px!important;line-height:1.68!important;max-width:46ch}
+  .phead .cta .btn{font-size:15px!important;padding:13px 20px!important}
+}
+
+/* ===== kb26 · detail sweep: no label text under 11px ===== */
+.tag{font-size:11.5px!important;line-height:1.45!important}
+.youtag{font-size:11px!important;line-height:1.4!important}
+.phd span{font-size:11.5px!important;line-height:1.4!important}
+.uv-rk{font-size:11.5px!important;line-height:1.4!important}
+
+/* ===== kb26 · top band: the utility strip reads as part of the page, not a heavy bar ===== */
+body:has(.phead) .util{background:transparent;color:var(--c-bark-200,#795547);border-bottom:1px solid rgba(121,85,71,.12)}
+body:has(.phead) .util a,body:has(.phead) .util span,body:has(.phead) .util button{color:inherit}
+.tag.tag{font-size:11.5px!important;line-height:1.45!important}
+
+/* kb35 - heading orphans on narrow viewports: balance line lengths so a heading
+   does not leave a single word alone on its last line. Landing pages only. */
+@media (max-width:760px){
+#quick :is(h1,h2,h3,h4,h5),#numbers :is(h1,h2,h3,h4,h5),#systems :is(h1,h2,h3,h4,h5),#gateways :is(h1,h2,h3,h4,h5),#faculties :is(h1,h2,h3,h4,h5),#research :is(h1,h2,h3,h4,h5),#support :is(h1,h2,h3,h4,h5),#events :is(h1,h2,h3,h4,h5),#news :is(h1,h2,h3,h4,h5),#about :is(h1,h2,h3,h4,h5),#vtools :is(h1,h2,h3,h4,h5),#stmt :is(h1,h2,h3,h4,h5),#mband :is(h1,h2,h3,h4,h5),#pquote :is(h1,h2,h3,h4,h5),#cta2 :is(h1,h2,h3,h4,h5),#findprog :is(h1,h2,h3,h4,h5),#hero :is(h1,h2,h3,h4,h5){text-wrap:balance}
+}
+
+/* kb35b - the featured news card let its date break mid-value on narrow screens
+   ("November 18," / "2026"). Keep each meta item intact and let the row wrap as
+   units, matching what the three smaller news cards already do. */
+#news .news-feat .nmeta{flex-wrap:wrap}
+#news .news-feat .nmeta .cat,
+#news .news-feat .nmeta .dt{white-space:nowrap}
+
+/* ============================================================
+   Brand masthead: brown header on every page that has no photo hero
+   (landing/index keep the transparent-over-photo treatment)
+   ============================================================ */
+body:not(:has(#hero.hero-a)) header.mast{
+  background:#795547!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.14);
+}
+body:not(:has(#hero.hero-a)) header.mast .brand img{filter:brightness(0) invert(1)}
+body:not(:has(#hero.hero-a)) header.mast .brand .wm b,
+body:not(:has(#hero.hero-a)) header.mast .brand .wm span{color:#fff!important}
+body:not(:has(#hero.hero-a)) header.mast .mnav .nl{color:#fff!important}
+body:not(:has(#hero.hero-a)) header.mast .mnav .nl svg{stroke:#fff}
+body:not(:has(#hero.hero-a)) header.mast .mnav .nl::after{background:#fff!important}
+body:not(:has(#hero.hero-a)) header.mast .macts .sicon{color:#fff!important;border-color:rgba(255,255,255,.5)!important}
+body:not(:has(#hero.hero-a)) header.mast .macts .sicon svg{stroke:#fff}
+body:not(:has(#hero.hero-a)) header.mast .btn-login{background:#fff!important;color:#795547!important;box-shadow:none}
+body:not(:has(#hero.hero-a)) header.mast .btn-login:hover{background:#f6ece5!important;color:#5c4034!important}
+body:not(:has(#hero.hero-a)) .util{background:#795547!important;border-bottom:0!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.10)}
+body:not(:has(#hero.hero-a)) .util a,
+body:not(:has(#hero.hero-a)) .util button,
+body:not(:has(#hero.hero-a)) .util span,
+body:not(:has(#hero.hero-a)) .util nav a{color:rgba(255,255,255,.9)!important}
+body:not(:has(#hero.hero-a)) .util svg{stroke:rgba(255,255,255,.9)}
+body:not(:has(#hero.hero-a)) .util a:hover{color:#fff!important}
+
+/* system cards: readable text on the dark hover state */
+.scard:hover h3,.scard:hover h3 b{color:#fff!important}
+.scard:hover .tag{color:rgba(255,255,255,.86)!important}
+.scard:hover li,.scard:hover ul{color:rgba(255,255,255,.92)!important}
+.scard:hover .go{color:#fff!important}
+.scard:hover .go svg{stroke:#fff}
+.sys-grid .scard:hover .tag{color:rgba(255,255,255,.88)!important}
+.sys-grid .scard:hover ul li{color:rgba(255,255,255,.93)!important}
+.sys-grid .scard:hover .go{color:#fff!important}
+
+/* language toggle + search icon on the brown masthead of pages without a photo hero */
+html body:not(:has(#hero.hero-a)) .mast .macts .u-lang,
+html body:not(:has(#hero.hero-a)) .mast .macts .sicon,
+html body:not(:has(#hero.hero-a)) .mast .u-l .u-lang{
+  color:#fff!important;border-color:rgba(255,255,255,.55)!important}
+html body:not(:has(#hero.hero-a)) .mast .macts .u-lang:hover{
+  background:#fff!important;color:var(--crim,#795547)!important}
+html body:not(:has(#hero.hero-a)) .mast .macts .sicon svg{
+  stroke:#fff!important}
+
+/* v312 · page transitions: the page leaves softly instead of cutting */
+html.uv-js body{transition:opacity .17s ease,transform .17s ease}
+html.uv-leaving body{opacity:0;transform:translateY(-5px)}
+@media (prefers-reduced-motion: reduce){html.uv-leaving body{opacity:1;transform:none}}
+
+/* v312 · scroll progress: a 2px hairline that fills as the page is read */
+#uv-prog{position:fixed;inset-inline:0;top:0;height:2px;z-index:9998;pointer-events:none;
+  background:linear-gradient(90deg,var(--crim,#795547),var(--c-brass-700,#b08d57));
+  transform:scaleX(0);transform-origin:0 50%;opacity:0;transition:opacity .3s ease}
+html[dir=rtl] #uv-prog{transform-origin:100% 50%}
+#uv-prog.on{opacity:.9}
+
+/* v312 · portal tables: easier to read across a long row */
+.bm-t tbody tr:nth-child(even){background:rgba(121,85,71,.04)}
+.bm-t tbody tr{transition:background-color .15s ease}
+.bm-t tbody tr:hover{background:rgba(121,85,71,.08)}

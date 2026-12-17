@@ -1,0 +1,310 @@
+/* ============================================================
+   UniVerse elevation layer
+   Loaded after uv-type.css on every page. Delete the link to revert.
+   Contents: one fluid type scale, one section rhythm, card and
+   control polish, motion discipline. Colours from tokens only.
+   ============================================================ */
+
+:root{
+  --fs-hero: clamp(40px, 6.2vw, 88px);
+  --lh-hero: 1.14;
+  --fs-h1: clamp(32px, 4.2vw, 58px);
+  --lh-h1: 1.22;
+  --fs-h2: clamp(27px, 3vw, 44px);
+  --lh-h2: 1.26;
+  --fs-h3: clamp(21px, 1.9vw, 30px);
+  --lh-h3: 1.4;
+  --fs-lead: clamp(18px, 1.45vw, 23px);
+  --fs-meta: 15.5px;
+  --sec-pad: clamp(56px, 6.4vw, 104px);
+  --radius-card: 16px;
+  --ease-out: cubic-bezier(.22,.61,.21,1);
+  --shadow-lift: 0 18px 40px -22px var(--c-ink-150-4);
+}
+/* Arabic needs the extra leading; Latin can sit tighter */
+[dir="rtl"]{--lh-hero:1.24;--lh-h1:1.3;--lh-h2:1.34}
+
+@media(max-width:760px){
+  :root{
+    --fs-hero: clamp(32px, 8.6vw, 42px);
+    --fs-h1: clamp(28px, 7vw, 34px);
+    --fs-h2: clamp(24px, 6vw, 29px);
+    --fs-h3: 20px;
+    --fs-lead: 18px;
+    --fs-meta: 15px;
+    --sec-pad: clamp(40px, 9vw, 60px);
+  }
+  [dir="rtl"]{--lh-hero:1.3}
+}
+
+/* ---- one vertical rhythm for content sections ---- */
+main > section:not(.hero):not(.phead):not(.cta-band):not(.dates),
+body > section:not(.hero):not(.phead):not(.cta-band):not(.dates){
+  padding-block: var(--sec-pad);
+}
+/* a heading block and the content under it breathe as one unit */
+.shead,.sec-h{margin-bottom:clamp(26px,3vw,44px)}
+
+/* ---- cards ---- */
+[class$="-card"],[class*="-card "],.scard,.ccard{
+  border-radius:var(--radius-card);
+  transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out),border-color .35s var(--ease-out);
+}
+@media(hover:hover){
+  [class$="-card"]:hover,[class*="-card "]:hover,.scard:hover,.ccard:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow-lift);
+    border-color:var(--c-bark-200-a31);
+  }
+}
+
+/* ---- numbers line up wherever they are read as a column ---- */
+[class*=stat] b,[class*=num],.date,.dt,time{font-variant-numeric:tabular-nums}
+
+/* ---- motion: honour the user's setting ---- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+
+/* ---- deadlines band sits right under the page head: close the gap ---- */
+section.dates + section.steps{padding-top:clamp(32px,3.6vw,56px)}
+
+/* ---- hero: one confident call to action, headline that survives any photo ---- */
+section.hero h1{text-wrap:balance;text-shadow:0 2px 28px var(--c-ink-50-a44-2)}
+section.hero .hcta.primary{padding:19px 38px;font-size:16.5px}
+section.hero .hcta.ghost{padding:18px 34px;font-size:16px}
+@media(max-width:760px){
+  section.hero .hcta.primary{padding:15px 26px;font-size:15px}
+  section.hero .hcta.ghost{padding:14px 22px;font-size:14.5px}
+}
+
+/* hero highlight swipe: uv-foundation pads the em by 24px, which pushed the
+   underline bar into the gap below the headline once the type scale grew.
+   Anchor it to the glyph box instead so it reads as an underline. */
+section.hero h1 em.hl{padding-bottom:0!important;background-position:0 100%!important}
+html.go section.hero h1 em.hl{background-size:100% .13em!important}
+
+/* reduced motion: uv-system kills every animation site-wide, which left the
+   reveal base states in place (headline lines parked 114% down, .rv at 0).
+   Land them on their final state instead of leaving them mid-flight. */
+@media (prefers-reduced-motion: reduce){
+  .lm,.li,section.hero .h-in{transform:none!important}
+  .rv{opacity:1!important;transform:none!important}
+}
+
+/* admission banner: the column the old in-banner calendar filled now carries
+   the next deadline, so the banner is not half empty at desktop widths.
+   Below 1000px the dates band right underneath already does this job, so the
+   card steps out instead of stacking a second near-identical block. */
+.adm-next{display:none}
+@media(min-width:1000px){
+  .phead.adm .wrap>.adm-next{
+    display:block;grid-column:2;grid-row:2/9;align-self:center;margin:0;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--sh-1);padding:30px 28px 26px;
+  }
+}
+.adm-next .an-h{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;color:var(--crimson)}
+.adm-next .an-h i{width:7px;height:7px;border-radius:50%;background:var(--accent-b);flex:none}
+.adm-next .an-d{display:block;margin-top:14px;font-size:clamp(26px,2.6vw,34px);font-weight:900;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+.adm-next .an-p{margin-top:10px;font-size:14.5px;line-height:1.7;color:var(--mut)}
+.adm-next .an-l{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:13px;font-weight:800;color:var(--crimson);text-decoration:none}
+.adm-next .an-l svg{width:15px;height:15px;stroke:currentColor;stroke-width:2.2;fill:none}
+.adm-next .an-l:hover{text-decoration:underline}
+html[dir=ltr] .adm-next .an-h{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+/* hero: keep one primary action, and bring back the three facts a visitor
+   scans for (disciplines, location, hotline). Desktop only: at 390 the line
+   wraps to three rows and runs into the pause control, and the same facts
+   sit in the footer and on contact.html. The secondary CTA stays out - two
+   buttons over moving footage compete with the apply action. */
+@media(min-width:1000px){
+  section.hero.hero-a .hmeta{display:flex;color:var(--c-paper-1000);text-shadow:0 2px 18px var(--c-ink-50-a44-2)}
+  section.hero.hero-a .hmeta i{width:18px;background:var(--c-brass-400-2)}
+  section.hero.hero-a .hmeta span{font-variant-numeric:tabular-nums}
+}
+
+/* article pages: the lead photo moves up beside the headline, where it works
+   as a magazine opener, instead of sitting in the middle of the body. The
+   banner's left column was dead space on all four stories. */
+@media(min-width:1000px){
+  .phead.art-p .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,430px);column-gap:56px;align-items:center}
+  .phead.art-p .wrap>*{grid-column:1}
+  .phead.art-p .wrap>.art-lead{grid-column:2;grid-row:1/9;align-self:center;margin:0}
+}
+.phead.art-p .art-lead{margin:26px 0 0}
+.phead.art-p .art-lead img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:var(--sh-1)}
+.phead.art-p .art-lead figcaption{display:block;margin-top:10px;font-size:12px;line-height:1.6;color:var(--mut)}
+@media(min-width:1000px){
+  .phead.art-p .art-lead img{border-radius:18px}
+}
+
+/* article banner balance: 4/3 lead crop so it carries the weight of the
+   headline block, and a slightly tighter article h1 so the headline holds
+   four lines instead of five. */
+@media(min-width:1000px){
+  .phead.art-p h1.art-h{font-size:clamp(34px,4.1vw,54px)}
+  .phead.art-p .art-lead img{aspect-ratio:4/3;object-fit:cover}
+}
+/* Inner-page titles: uv-type.css forces every h1 to the full hero size with
+   !important, so a five-word page title was rendering at 88px and running to
+   five lines. The hero keeps 88px; inner page titles step down one size on
+   the same scale, which tightens every banner at once. */
+.phead h1{font-size:clamp(34px,4.2vw,58px)!important;line-height:1.26!important}
+[dir="rtl"] .phead h1{line-height:1.34!important}
+
+/* News index: the banner's left column ran empty for a full viewport, which
+   made the news listing the thinnest page on the site. The newest story moves
+   up beside the headline as a lead card - the same magazine opener the article
+   pages now use - and the index below keeps every story in full. Desktop only:
+   at 390 the banner stays text-only and the index starts straight after it. */
+.news-lead{display:none}
+@media(min-width:1000px){
+  .phead.news-p .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,440px);column-gap:56px;align-items:center}
+  .phead.news-p .wrap>*{grid-column:1}
+  .phead.news-p .wrap>.news-lead{display:block;grid-column:2;grid-row:1/9;align-self:center;margin:0}
+}
+.news-lead a{display:block;text-decoration:none;color:inherit}
+.news-lead figure{margin:0;border-radius:18px;overflow:hidden;box-shadow:var(--sh-1);background:var(--card)}
+.news-lead img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.news-lead .nl-k{display:flex;align-items:center;gap:9px;margin-top:18px;font-size:12px;font-weight:800;color:var(--crimson)}
+.news-lead .nl-k i{width:7px;height:7px;border-radius:50%;background:var(--accent-b);flex:none}
+.news-lead .nl-t{display:block;margin-top:9px;font-size:19px;font-weight:800;line-height:1.62;color:var(--ink);text-wrap:balance}
+.news-lead .nl-d{display:block;margin-top:12px;font-size:13px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+.news-lead a:hover .nl-t{color:var(--crimson)}
+html[dir=ltr] .news-lead .nl-k{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+/* Programs and faculties: the banner's left column was a hole at 1440. Both
+   pages already carry the numbers - faculties in its chip row, programs in the
+   program count and the two tracks - so the left column now holds those facts
+   as a small spec card instead of empty space. Below 1000px the card is gone
+   and faculties keeps its chips, so nothing is said twice. */
+.pstats{display:none}
+@media(min-width:1000px){
+  .phead.pst .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,410px);column-gap:56px;align-items:center}
+  .phead.pst .wrap>*{grid-column:1}
+  .phead.pst .wrap>.pstats{display:block;grid-column:2;grid-row:1/9;align-self:center;margin:0}
+  .phead.pst .aud{display:none!important}
+}
+.pstats{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-1);padding:26px 28px 12px}
+.pstats .ps-h{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;color:var(--crimson)}
+.pstats .ps-h i{width:7px;height:7px;border-radius:50%;background:var(--accent-b);flex:none}
+.pstats ul{list-style:none;margin:12px 0 0;padding:0}
+.pstats li{display:flex;align-items:baseline;gap:16px;padding:15px 0;border-top:1px solid var(--line)}
+.pstats li:first-child{border-top:0}
+.pstats li b{font-size:clamp(26px,2.6vw,34px);font-weight:900;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;flex:none;min-width:2.6ch}
+.pstats li span{font-size:13.5px;font-weight:700;line-height:1.55;color:var(--mut)}
+html[dir=ltr] .pstats .ps-h{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+/* 390: EN name under an RTL hero heading must start with the heading, not float to the far left */
+[dir="rtl"] .phead h1 .latin{text-align:right!important}
+
+/* breadcrumb: keep a separator glued to the item it leads, so a crumb that wraps at 390 never ends a line on a bare arrow */
+.phead .crumb .cw{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+
+/* benchmark rhythm: more air between sections, and a 1200px measure */
+:root{--sec-pad:clamp(64px,7vw,104px)}
+section.sec,section.figs,section.sys,section.audience,section.stmt,section.mband,
+section.about:not(.phead),section.pquote,section.vtools,section.cta2,section.research,section.sup,section.evts{
+  padding-top:var(--sec-pad)!important;padding-bottom:var(--sec-pad)!important}
+.wrap{max-width:1200px}
+
+/* homepage: find your program (benchmark item 5) */
+.pfind{background:var(--c-paper-1000);border-bottom:1px solid var(--hair)}
+.pfind .wrap{display:grid;grid-template-columns:260px 1fr;gap:18px 36px;align-items:start;padding-block:24px}
+.pfind-f{display:grid;gap:9px}
+.pfind-k{font-weight:800;font-size:13.5px;color:var(--ink)}
+.pfind-i{height:46px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink)}
+.pfind-i:focus{outline:2px solid var(--brass,var(--c-brass-700));outline-offset:2px}
+.pfind-n{font-size:12px;color:var(--mut)}
+.pfind-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pfind-l li[hidden]{display:none}
+.pfind-l a{display:inline-block;padding:8px 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--c-paper-1000)}
+.pfind-l a:hover,.pfind-l a:focus-visible{border-color:var(--c-brass-700);background:var(--bg)}
+.pfind-l b{font-size:13px;font-weight:800;color:inherit}
+.pfind-e{margin:6px 0 0;font-size:13px;color:var(--mut)}
+.pfind-all{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:800;color:var(--c-brass-700);text-decoration:none}
+.pfind-all:hover{text-decoration:underline}
+@media(max-width:1000px){
+  .pfind .wrap{grid-template-columns:1fr;gap:12px;padding-block:22px}
+}
+
+/* benchmark: inner banners get a faint brown texture where there is no photograph,
+   a tighter and more even height, and one heading size across all 64 pages */
+.phead h1{font-size:clamp(30px,3.3vw,46px)!important;line-height:1.3!important}
+.phead .lede{font-size:15px;line-height:1.8}
+.phead .crumb{margin-bottom:16px}
+.phead .sysno{margin-bottom:16px}
+.phead .cta{margin-top:20px}
+
+/* benchmark item 6, final word: one banner height band across all 64 pages.
+   Removes the extra block padding the about pages carried on the section itself,
+   evens the vertical rhythm, and keeps the tallest banners (the ones with a side
+   panel) inside the same band. This sheet loads on every page, so the band holds
+   wherever a banner appears. */
+.phead{padding-block:0!important;min-height:clamp(320px,27.2vw,392px);display:flex;align-items:center}
+.phead>.wrap{flex:0 1 auto;width:100%;padding-top:clamp(34px,3.6vw,52px)!important;padding-bottom:clamp(34px,3.6vw,52px)!important}
+.phead .aud-sp{height:0!important}
+.phead .aud{margin-top:16px!important}
+.phead .cta{margin-top:16px!important;margin-bottom:0!important}
+.phead .news-lead img,.phead .art-lead img{max-height:250px;object-fit:cover}
+@media(max-width:760px){
+  .phead{min-height:300px}
+  .phead>.wrap{padding-top:26px!important;padding-bottom:26px!important}
+  .phead h1{font-size:clamp(26px,7vw,32px)!important}
+  .phead .art-lead,.phead .news-lead{margin-top:20px}
+  .phead .news-lead img,.phead .art-lead img{max-height:160px}
+  .phead .art-lead figcaption,.phead .news-lead figcaption{font-size:11px;margin-top:6px}
+}
+
+/* benchmark item 7: news cards. One image, one date, one headline. The lead card
+   is genuinely the larger one: a taller image and a headline two steps above the
+   three cards under it, and no description paragraph anywhere in the block. */
+.nw-card.feat{grid-template-columns:1.2fr .8fr!important}
+.nw-card.feat .ph{min-height:400px!important}
+.nw-card.feat h4{font-size:clamp(21px,2.2vw,29px)!important;line-height:1.6!important;font-weight:800!important}
+.nw-card.feat .bd{padding:36px 38px 34px;justify-content:center}
+.nw-card.feat .more{margin-top:0!important;padding-top:8px!important}
+.nw-grid .nw-card h4{font-size:17px!important;line-height:1.7!important}
+.nw-grid .nw-card .ph{aspect-ratio:2/1!important}
+.nw-grid .nw-card .bd{padding:16px 18px 18px;gap:8px}
+@media(max-width:820px){
+  .nw-card.feat{grid-template-columns:1fr!important}
+  .nw-card.feat .ph{height:auto!important;aspect-ratio:16/10;min-height:0!important}
+  .nw-card.feat h4{font-size:clamp(19px,5.4vw,24px)!important}
+  .nw-card.feat .bd{padding:20px}
+  .nw-grid .nw-card h4{font-size:16px!important}
+}
+
+/* ---- senior review sweep: pixel-measured contrast fixes (see pal/STATE.md) ---- */
+/* 1. figure numerals sat at 1.50:1 (light clay on the cream section) */
+section.figs .fig em{color:var(--c-paper-1000-a65,rgba(255,255,255,.65))!important}
+/* 2. the programme-finder link measured 1.84:1 on the soft panel */
+.pfind-all{color:var(--mut)!important}
+/* 3. the hero scroll cue is 72% white over live video; give it its own dark bed */
+section.hero .scr{color:var(--c-paper-1000)!important;padding:10px 18px 12px;border-radius:16px;
+  background:var(--c-ink-50-a50-4)!important;box-shadow:0 0 0 1px var(--c-ink-0-a20),0 8px 26px var(--c-ink-0-a35)}
+section.hero .scr .mouse{border-color:var(--c-paper-1000-a85)}
+
+/* sweep: muted small text measured 3.3-3.9:1 over the sand banners and soft panels.
+   color-mix keeps it token-based: same hue, pulled 28% toward ink. If a browser
+   cannot parse color-mix the declaration is ignored and the old colour stands. */
+.phead .crumb,.phead .crumb a,.phead .crumb span{color:color-mix(in srgb,var(--mut) 58%,var(--ink))!important}
+figcaption,.art figcaption,.news figcaption{color:color-mix(in srgb,var(--mut) 58%,var(--ink))!important}
+.lede3{color:color-mix(in srgb,var(--mut) 55%,var(--ink))!important}
+.ok,.ok b{color:color-mix(in srgb,var(--mut) 55%,var(--ink))!important}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--mut) 58%,var(--ink))!important}
+
+
+/* D8 sweep: en/landing systems cards inherited light tokens on a near-white card
+   (.scard .tag 2.37:1, .scard li 1.45:1). Values are the Arabic page's computed
+   colours: #65493d on #fdfcfb = 7.96:1. */
+.sys-grid .scard .tag{color:#65493d!important}
+.sys-grid .scard ul li{color:#65493d!important}
+
+/* landing sweep: faculties rail first card sat flush against the viewport edge
+   (snap aligned it to scroll-padding 0) while the heading sits on the 1200 measure;
+   the three system mocks were 140/161/140px so the Portal card's title sat 20px lower. */
+@media(min-width:701px){.frail{padding-inline:max(40px,calc((100% - 1200px)/2))!important;scroll-padding-inline:max(40px,calc((100% - 1200px)/2))!important}}
+@media(max-width:700px){.frail{scroll-padding-inline:22px!important}}
+.sys-grid .scard .mock{min-height:161px}

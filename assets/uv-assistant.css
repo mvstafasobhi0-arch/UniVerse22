@@ -1,0 +1,195 @@
+/* UniVerse assistant page — chat shell, bubbles, chips, composer, rail.
+   Loaded by assistant.html only (and en/assistant.html, which shares the same widget markup).
+   Everything is scoped to #uvChat / .uv-page so it can be reverted by deleting one <link>. */
+
+/* ---------- page header: compact editorial banner for a tool page ---------- */
+.phead-tool .wrap{padding:34px 40px 38px}
+.phead-tool h1{max-width:none;font-size:clamp(30px,3.5vw,50px);line-height:1.25}
+.phead-tool .lede{max-width:78ch;margin-top:12px;font-size:15.5px}
+@media(max-width:760px){
+  .phead-tool .wrap{padding:22px 20px 26px!important}
+  .phead-tool h1{font-size:clamp(26px,7vw,34px)}
+  .phead-tool .lede{font-size:14px;line-height:1.85;margin-top:10px}
+  .phead-tool .crumb{margin-bottom:16px}
+}
+
+/* ---------- page shell ---------- */
+.uv-page{padding:30px 0 78px;background:linear-gradient(180deg,var(--c-paper-950-15),var(--c-paper-950-23))}
+.uv-page .uv-grid{display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:26px;align-items:start}
+.uv-page .uv-main{min-width:0}
+@media(max-width:1099px){
+  .uv-page{padding:22px 0 56px}
+  .uv-page .uv-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+
+/* ---------- chat card ---------- */
+#uvChat{max-width:none;margin:0;background:var(--c-paper-1000);border:1px solid var(--c-sand-850-9);border-radius:20px;overflow:hidden;
+  box-shadow:0 1px 2px var(--c-ink-50-a5-3),0 26px 60px -38px var(--c-ink-50-a45-7);
+  display:flex;flex-direction:column}
+#uvChat .uv-top{display:flex;align-items:center;gap:13px;padding:13px 16px;border-bottom:1px solid var(--c-sand-900-4);
+  background:linear-gradient(180deg,var(--c-paper-1000),var(--c-sand-1000-4))}
+#uvChat .uv-av{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(155deg,var(--c-sand-950-13),var(--c-sand-900-21));border:1px solid var(--c-sand-850-8);
+  box-shadow:0 8px 16px -12px var(--c-ink-100-a55-4)}
+/* the university mark ships crimson; inside the assistant it is retinted to the brass palette */
+#uvChat img.mk{display:block;width:70%;height:auto;
+  filter:sepia(1) saturate(2.2) brightness(1.6)}
+#uvChat .uv-ht{flex:1;min-width:0;display:grid;gap:3px}
+#uvChat .uv-ht b{font-size:15.5px;font-weight:800;color:var(--c-ink-100-6);line-height:1.4}
+#uvChat .uv-ht small{font-size:11.5px;color:var(--c-clay-450-2);display:flex;align-items:center;gap:7px;line-height:1.5;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#uvChat .uv-live{width:6px;height:6px;border-radius:50%;background:var(--c-green-350);box-shadow:0 0 0 3px var(--c-green-350-a16);flex:none}
+#uvChat .uv-clr{display:inline-flex;align-items:center;gap:7px;font:700 12.5px/1 inherit;font-family:inherit;
+  color:var(--c-bark-200-4);background:var(--c-paper-1000);border:1px solid var(--c-sand-850-5);border-radius:999px;padding:9px 14px;cursor:pointer;transition:.2s;min-height:40px}
+#uvChat .uv-clr svg{width:13px;height:13px;stroke:currentColor;stroke-width:2.4;fill:none}
+#uvChat .uv-clr:hover{border-color:var(--c-brass-400);background:var(--c-sand-950-14);color:var(--c-bark-150-4)}
+
+/* ---------- log ---------- */
+#uvChat .uv-log{height:clamp(340px,46vh,470px);overflow:auto;padding:20px 18px 20px;display:flex;flex-direction:column;
+  gap:13px;background:var(--c-paper-950-14);scrollbar-width:thin;scrollbar-color:var(--c-clay-800-4) transparent}
+#uvChat .uv-log::after{content:'';position:sticky;bottom:0;height:16px;margin-top:-16px;flex:none;pointer-events:none;
+  background:linear-gradient(to top,var(--c-paper-950-14) 25%,var(--c-paper-950-a0))}
+#uvChat .uv-log::-webkit-scrollbar{width:9px}
+#uvChat .uv-log::-webkit-scrollbar-thumb{background:var(--c-sand-800-4);border-radius:9px;border:2px solid var(--c-paper-950-15)}
+#uvChat .uv-msg{max-width:min(88%,660px);font-size:14.5px;line-height:1.95;color:var(--c-ink-150)}
+#uvChat .uv-msg p{margin:0 0 8px}
+#uvChat .uv-em{white-space:nowrap;font-size:.93em;letter-spacing:-.2px}
+#uvChat .uv-msg p:last-child{margin-bottom:0}
+#uvChat .uv-msg.bot{align-self:flex-start;display:flex;align-items:flex-start;gap:9px;max-width:min(94%,680px);padding:0;background:none;border:0}
+#uvChat .uv-av.sm{width:30px;height:30px;border-radius:10px;margin-top:2px;box-shadow:0 1px 2px var(--c-ink-100-a8-2);
+  background:var(--c-paper-1000);border:1px solid var(--c-sand-850-14)}
+#uvChat .uv-b{flex:1 1 auto;background:var(--c-paper-1000);border:1px solid var(--c-sand-850-16);border-radius:16px;border-start-start-radius:6px;
+  padding:12px 15px;box-shadow:0 2px 6px -2px var(--c-ink-100-a9),0 1px 0 var(--c-paper-1000-a60-2) inset;
+  min-width:0;max-width:100%;overflow-wrap:anywhere}
+#uvChat .uv-sch{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
+#uvChat .uv-sch .uv-card,#uvChat .uv-cmp .uv-card{min-width:0}
+#uvChat .uv-msg.me{align-self:flex-end;background:linear-gradient(155deg,var(--c-bark-250-3),var(--c-bark-200-8));color:var(--c-paper-1000);
+  border-radius:16px;border-end-end-radius:6px;padding:11px 16px;max-width:min(80%,560px);
+  box-shadow:0 12px 24px -16px var(--c-ink-100-a75)}
+#uvChat .uv-msg.bot a,#uvChat .uv-msg.bot .uv-b a{color:var(--c-brass-300-3);font-weight:700}
+#uvChat .uv-msg.bot small{color:var(--c-clay-450-2);font-size:12px}
+#uvChat .uv-msg.typing .uv-b{padding:14px 16px}
+#uvChat .uv-dots{display:inline-flex;gap:5px;align-items:center}
+#uvChat .uv-dots i{width:7px;height:7px;border-radius:50%;background:var(--c-brass-450-2);opacity:.45;animation:uvdot 1.15s infinite}
+#uvChat .uv-dots i:nth-child(2){animation-delay:.16s}
+#uvChat .uv-dots i:nth-child(3){animation-delay:.32s}
+@keyframes uvdot{0%,70%,100%{opacity:.3;transform:translateY(0)}35%{opacity:1;transform:translateY(-3px)}}
+
+/* content helpers inside bubbles */
+#uvChat .uv-card{background:var(--c-sand-950-12);border:1px solid var(--c-sand-900-10);border-radius:12px;padding:12px 14px;margin:8px 0}
+#uvChat .uv-card h4{margin:0 0 3px;font-size:14.5px;color:var(--c-ink-150)}
+#uvChat .uv-ul{margin:6px 0;padding-inline-start:19px}
+#uvChat .uv-ul li{margin-bottom:7px}
+#uvChat .uv-tl{border-inline-start:2px solid var(--c-sand-800-6)}
+#uvChat .uv-tl b{color:var(--c-bark-250-3)}
+#uvChat .uv-step{background:var(--c-sand-900-23);color:var(--c-bark-250-3)}
+#uvChat .uv-rel{font-size:12px;color:var(--c-clay-450-2);border-top:1px dashed var(--c-sand-900-11)}
+#uvChat .uv-fu button,#uvChat .uv-opt,#uvChat .uv-fl{font-family:inherit;font-size:12.5px;font-weight:700;
+  border:1px solid var(--c-clay-750-8);background:var(--c-paper-1000);color:var(--c-bark-200-4);border-radius:999px;padding:7px 13px;cursor:pointer;min-height:36px;transition:.2s}
+#uvChat .uv-fu button:hover,#uvChat .uv-opt:hover,#uvChat .uv-fl:hover{border-color:var(--c-brass-400);background:var(--c-sand-950-7);color:var(--c-bark-150-4)}
+#uvChat .uv-opts button,#uvChat .uv-fl{border-color:var(--c-brass-400);color:var(--c-bark-250-3)}
+#uvChat .uv-opts button:hover,#uvChat .uv-fl:hover{background:var(--c-bark-250-3);color:var(--c-paper-1000);border-color:var(--c-bark-250-3)}
+
+/* ---------- empty state ---------- */
+#uvChat .uv-empty{margin:auto;text-align:center;max-width:580px;padding:2px 4px 6px}
+#uvChat .uv-mark{width:54px;height:54px;border-radius:17px;margin:0 auto 12px;display:grid;place-items:center;
+  background:linear-gradient(155deg,var(--c-sand-950-13),var(--c-sand-900-19));border:1px solid var(--c-sand-850-8);
+  box-shadow:0 18px 30px -22px var(--c-ink-100-a70)}
+#uvChat .uv-empty h3{font-size:19px;font-weight:800;color:var(--c-ink-100-6);letter-spacing:-.2px;line-height:1.35}
+#uvChat .uv-empty>p{font-size:12.5px;color:var(--c-clay-400-3);margin-top:5px;line-height:1.6}
+#uvChat .uv-flows{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:13px}
+#uvChat .uv-sugs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px;text-align:start}
+#uvChat .uv-sug{display:flex;flex-direction:column;gap:2px;border:1px solid var(--c-sand-850-15);background:var(--c-paper-1000);
+  border-radius:12px;padding:11px 13px;cursor:pointer;font-family:inherit;text-align:start;transition:.22s}
+#uvChat .uv-sug b{font-size:13px;font-weight:800;color:var(--c-ink-150);line-height:1.5}
+#uvChat .uv-sug small{font-size:11px;color:var(--c-clay-350-2);line-height:1.5}
+#uvChat .uv-sug:hover{border-color:var(--c-clay-550-5);background:var(--c-sand-950-13);transform:translateY(-1px);
+  box-shadow:0 14px 26px -20px var(--c-ink-100-a60-2)}
+@media(max-width:760px){
+  #uvChat .uv-empty{margin:0 auto;padding:2px 0 6px;max-width:100%}
+  #uvChat .uv-empty h3{font-size:16.5px}
+  #uvChat .uv-empty>p{font-size:11.5px;margin-top:4px}
+  #uvChat .uv-sugs{gap:7px;margin-top:13px}
+  #uvChat .uv-sug{padding:7px 9px;border-radius:11px;gap:1px}
+  #uvChat .uv-sug b{font-size:11.5px;line-height:1.45}
+  #uvChat .uv-sug small{font-size:9.5px;line-height:1.45}
+  #uvChat .uv-mark{width:42px;height:42px;border-radius:14px;margin-bottom:9px}
+  #uvChat .uv-flows{margin-top:10px;gap:6px}
+  #uvChat .uv-fl{font-size:11px;padding:5px 9px;min-height:28px}
+  #uvChat .uv-msg{font-size:13px;line-height:1.8}
+  #uvChat .uv-msg.bot .uv-b{padding:12px 13px}
+}
+
+/* ---------- composer ---------- */
+#uvChat .uv-composer{border-top:1px solid var(--c-sand-900-4);background:var(--c-paper-1000);padding:11px 14px 13px}
+#uvChat .uv-chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 0 10px}
+#uvChat .uv-chips button{font-family:inherit;font-size:12.5px;font-weight:700;color:var(--c-bark-200-4);background:var(--c-sand-1000-3);
+  border:1px solid var(--c-sand-850-5);border-radius:999px;padding:7px 13px;cursor:pointer;transition:.2s;min-height:34px}
+#uvChat .uv-chips button:hover,#uvChat .uv-chips button:focus-visible{border-color:var(--c-brass-400);color:var(--c-bark-150-4);background:var(--c-sand-950-7);outline:none}
+#uvChat .uv-form{display:flex;align-items:center;gap:8px;border:1px solid var(--c-sand-850-5);background:var(--c-sand-950-17);border-radius:14px;padding:5px 5px 5px 14px;transition:.2s}
+#uvChat .uv-form:focus-within{border-color:var(--c-brass-500-2);background:var(--c-paper-1000);box-shadow:0 0 0 3px var(--c-brass-500-a13)}
+#uvChat .uv-form input{flex:1;min-width:0;border:0;background:none;font-family:inherit;font-size:14px;color:var(--c-ink-100-6);padding:11px 2px;outline:none}
+#uvChat .uv-form input::placeholder{color:var(--c-clay-550)}
+#uvChat .uv-send{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-family:inherit;
+  font-weight:800;font-size:13px;color:var(--c-paper-1000);background:linear-gradient(155deg,var(--c-bark-250-3),var(--c-bark-200-7));
+  border-radius:11px;padding:11px 16px;min-height:44px;transition:.2s;
+  box-shadow:0 10px 20px -14px var(--c-ink-100-a90-5)}
+#uvChat .uv-send svg{width:15px;height:15px;stroke:currentColor;stroke-width:2.3;fill:none}
+#uvChat .uv-send:hover{background:linear-gradient(155deg,var(--c-brass-300-5),var(--c-bark-200-11));transform:translateY(-1px)}
+#uvChat .uv-send:focus-visible{outline:2px solid var(--c-brass-500-2);outline-offset:2px}
+#uvChat .uv-foot{font-size:10.5px;color:var(--c-clay-500);text-align:center;margin-top:9px;line-height:1.6}
+
+/* ---------- rail ---------- */
+.uv-page .uv-rail{display:flex;flex-direction:column;gap:16px;position:sticky;top:104px}
+.uv-page .uv-rc{background:var(--c-paper-1000);border:1px solid var(--c-sand-850-9);border-radius:18px;padding:18px 18px 16px;
+  box-shadow:0 1px 2px var(--c-ink-50-a4)}
+.uv-page .uv-rk{display:block;font:700 10px/1 'SG',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--c-brass-400)}
+.uv-page .uv-rc h4{font-size:15px;font-weight:800;color:var(--c-ink-100-6);margin:9px 0 7px;line-height:1.5}
+.uv-page .uv-note{display:block;padding:0;border:0;background:none;font-size:12.5px;line-height:2;color:var(--c-clay-300-2)}
+.uv-page .uv-about{margin-top:12px;border-top:1px solid var(--c-sand-900-16);padding-top:10px}
+.uv-page .uv-about summary{font-size:12px;font-weight:800;color:var(--c-brass-300-3);cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;padding:0;min-height:0}
+.uv-page .uv-about summary::after{content:none}
+.uv-page .uv-about summary::-webkit-details-marker{display:none}
+.uv-page .uv-about summary::marker{content:""}
+.uv-page .uv-about summary::before{content:"+";font-size:14px;line-height:1;color:var(--c-brass-500-2)}
+.uv-page .uv-about[open] summary::before{content:"–"}
+.uv-page .uv-about>div{margin-top:10px;font-size:12px;line-height:1.95;color:var(--c-clay-300-2)}
+.uv-page .uv-about p{margin:0 0 8px}
+.uv-page .uv-about b{color:var(--c-ink-150)}
+.uv-page .uv-rl a{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-size:12.5px;font-weight:700;color:var(--c-bark-200-6);padding:10px 0;border-top:1px solid var(--c-sand-900-20);transition:.2s}
+.uv-page .uv-rl a:first-of-type{border-top:0;padding-top:4px}
+.uv-page .uv-rl a svg{width:13px;height:13px;stroke:var(--c-brass-500-2);stroke-width:2.2;fill:none;transition:.2s}
+.uv-page .uv-rl a:hover{color:var(--c-brass-300-3)}
+.uv-page .uv-rl a:hover svg{transform:translateX(-3px)}
+@media(max-width:1099px){
+  .uv-page .uv-rail{position:static}
+  .uv-page .uv-rc{padding:16px}
+}
+
+/* ---------- 390 ---------- */
+@media(max-width:760px){
+  #uvChat{border-radius:16px}
+  #uvChat .uv-top{padding:11px 12px;gap:10px}
+  #uvChat .uv-av{width:38px;height:38px;border-radius:12px;font-size:14px}
+  #uvChat .uv-ht b{font-size:14px}
+  #uvChat .uv-clr{padding:8px 11px;font-size:11.5px;min-height:36px}
+  #uvChat .uv-log{height:auto;min-height:300px;max-height:min(66vh,560px);padding:12px 12px 20px;gap:11px}
+  #uvChat .uv-msg{font-size:12.5px;line-height:1.75;max-width:94%}
+  #uvChat .uv-av.sm{width:26px;height:26px;border-radius:9px;font-size:10px}
+  #uvChat .uv-b{padding:10px 12px;border-radius:14px}
+  #uvChat .uv-composer{padding:9px 10px 11px}
+  #uvChat .uv-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:9px;margin:0 -2px;
+    -webkit-mask-image:linear-gradient(to left,var(--c-ink-0) 88%,transparent);mask-image:linear-gradient(to left,var(--c-ink-0) 88%,transparent)}
+  #uvChat .uv-chips::-webkit-scrollbar{display:none}
+  #uvChat .uv-chips button{flex:none;font-size:12px;padding:6px 12px;min-height:32px}
+  #uvChat .uv-form{padding:4px 4px 4px 11px}
+  #uvChat .uv-form input{font-size:13.5px;padding:9px 2px}
+  #uvChat .uv-send{padding:0;width:40px;min-height:40px;justify-content:center;border-radius:10px}
+  #uvChat .uv-send span{display:none}
+  #uvChat .uv-send svg{width:16px;height:16px}
+  #uvChat .uv-foot{font-size:10px;margin-top:8px}
+}
+
+/* empty-state must never clip: auto margins in an overflow:auto flex column hide the top */
+#uvChat .uv-empty{margin:0 auto}

@@ -1,0 +1,39 @@
+/* UniVerse v10 — global chrome additions */
+.srch-go{border:none;background:var(--crim);color:var(--c-paper-1000);font-family:inherit;font-weight:800;font-size:15px;padding:10px 26px;border-radius:12px;cursor:pointer;transition:.25s}
+.srch-go:hover{background:var(--c-magenta-250)}
+.u-a11y{display:flex;gap:4px;align-items:center;margin-inline-end:8px}
+.u-a11y button{background:transparent;border:1px solid var(--c-paper-1000-a18);color:var(--c-magenta-900);font-family:'SG',Arial;font-weight:700;font-size:11px;width:26px;height:22px;border-radius:6px;cursor:pointer;transition:.2s;line-height:1;padding:0}
+.u-a11y button:hover{border-color:var(--crim);color:var(--c-paper-1000);background:var(--crim)}
+.ck{position:fixed;bottom:0;inset-inline:0;z-index:300;background:var(--c-paper-1000);border-top:1px solid var(--line2,var(--c-magenta-900));box-shadow:0 -12px 40px -18px var(--c-ink-50-a25-2);display:flex;align-items:center;justify-content:center;gap:26px;padding:14px 22px;transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+.ck.show{transform:none}
+.ck.hide{display:none}
+.ck p{margin:0;font-size:13.5px;color:var(--mut,var(--c-magenta-350-2))}
+.ck p a{color:var(--crim);font-weight:800}
+.ck button{background:var(--crim);color:var(--c-paper-1000);border:none;font-family:inherit;font-weight:800;font-size:13.5px;padding:10px 26px;border-radius:10px;cursor:pointer}
+.apply-chip{position:fixed;bottom:26px;inset-inline-start:26px;z-index:95;background:linear-gradient(135deg,var(--c-magenta-250),var(--c-bark-200));color:var(--c-paper-1000);font-weight:800;font-size:14.5px;padding:13px 24px;border-radius:999px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 34px -12px var(--c-magenta-350-a60);opacity:0;pointer-events:none;transform:translateY(14px);transition:.35s}
+.apply-chip.show{opacity:1;pointer-events:auto;transform:none}
+.apply-chip svg{width:15px;height:15px;stroke:var(--c-paper-1000);stroke-width:2.4;fill:none}
+@media(max-width:720px){.ck{flex-direction:column;gap:10px;text-align:center}.apply-chip{font-size:13px;padding:11px 18px}}
+
+#srch .fld input{min-width:0}
+.srch-go{flex:none}
+
+/* keep the hero call to action clear of the consent bar on short screens */
+@media (max-height:760px){
+  html.ck-on section.hero .hcont{transform:translateY(calc(var(--ck-h,160px) * -0.6))}
+}
+
+/* quick access row: the four things a first-time visitor looks for, in the site's own words */
+.qlinks{padding:24px 0 4px}
+.qlinks .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.qlinks a{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--line2,var(--c-sand-900,#e6ded3));background:var(--c-paper-1000,#fff);color:var(--c-bark-200,#795547);border-radius:99px;padding:12px 22px;font-weight:800;font-size:13.5px;line-height:1;text-decoration:none;transition:.2s;text-align:center}
+.qlinks a:hover{background:var(--c-bark-200,#795547);color:var(--c-paper-1000,#fff);border-color:var(--c-bark-200,#795547)}
+@media(max-width:420px){.qlinks{gap:8px}.qlinks a{padding:11px 16px;font-size:12.5px}}
+
+/* faculty cards: portrait crop kept the sky band and cut the building; zoom toward the building instead of showing the whole photo height */
+.fc2 .fph img{transform:scale(1.28);transform-origin:50% 74%}
+.fc2:hover .fph img{transform:scale(1.36)}
+
+/* event card photos: fixed 170px height crops differently at each phone width, so frame the subject rather than the middle of the photo */
+.ev-img[data-bg="campus-exterior-2"]{background-position:50% 100%!important}
+.ev-img[data-bg="campus-aerial"]{background-position:50% 0%!important}

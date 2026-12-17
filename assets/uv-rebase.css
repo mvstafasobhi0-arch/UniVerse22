@@ -1,0 +1,198 @@
+/* ==========================================================================
+   uv-rebase · the deployed site's layout, with the film, the transparent
+   header and the audience row on top. Nothing here moves a section, changes a
+   grid or re-spaces a block; it only paints and un-paints.
+   ========================================================================== */
+
+/* ---------- the film: at its own quality, nothing over it ---------- */
+section.hero .hslides,
+section.hero .sweep,
+section.hero .hghost{ display:none !important; }
+section.hero video.hvideo{
+  display:block !important; position:absolute !important; inset:0 !important;
+  width:100% !important; height:100% !important; max-width:none !important;
+  object-fit:cover !important; object-position:center 50% !important;
+  opacity:1 !important; filter:none !important; z-index:0 !important;
+}
+section.hero::before, section.hero::after{ content:none !important; background:none !important; }
+section.hero .hcont, section.hero .hcont::before, section.hero .hcont::after{ background:none !important; }
+section.hero h1, section.hero .lede, section.hero .kick, section.hero .hcap,
+section.hero .hmeta, section.hero .btn{ text-shadow:none !important; }
+section.hero .hcont{ z-index:3 !important; }
+
+/* ---------- the header: transparent glass over the picture, no shadow ---------- */
+header.mast, header.mast.scrolled{ box-shadow:none !important; }
+header.mast{
+  background:rgba(255,255,255,.10) !important;
+  -webkit-backdrop-filter:blur(20px) !important; backdrop-filter:blur(20px) !important;
+  border-bottom:1px solid rgba(255,255,255,.20) !important;
+}
+header.mast.scrolled{
+  background:var(--surface, #FDFCFB) !important;
+  border-bottom:1px solid var(--line, rgba(42,31,26,.14)) !important;
+}
+header.mast .mnav .nl, header.mast .mnav .nl span, header.mast .mnav .nl bdi,
+header.mast .brand .wm, header.mast .brand .wm b, header.mast .brand .wm span,
+header.mast .u-lang, header.mast .sicon, header.mast .a11y-btn, header.mast .mbtn{
+  color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+}
+header.mast .mnav .nl svg{ stroke:#FFFFFF !important; }
+header.mast.scrolled .mnav .nl, header.mast.scrolled .mnav .nl span, header.mast.scrolled .mnav .nl bdi,
+header.mast.scrolled .brand .wm, header.mast.scrolled .brand .wm b, header.mast.scrolled .brand .wm span,
+header.mast.scrolled .u-lang, header.mast.scrolled .sicon, header.mast.scrolled .a11y-btn,
+header.mast.scrolled .mbtn{
+  color:var(--ink, #2A1F1A) !important; -webkit-text-fill-color:var(--ink, #2A1F1A) !important;
+}
+header.mast.scrolled .mnav .nl svg{ stroke:var(--ink, #2A1F1A) !important; }
+
+/* ---------- the audience row, back in the header ---------- */
+header.mast .audrow{
+  display:flex !important; align-items:center !important; justify-content:center !important;
+  gap:26px !important; height:30px !important; margin:0 !important; padding:0 !important;
+  list-style:none !important; font-size:12.5px !important; font-weight:600 !important; letter-spacing:.02em;
+}
+header.mast .audrow a{ text-decoration:none !important; opacity:.92; }
+header.mast .audrow a:hover{ opacity:1; }
+@media (max-width:860px){
+  header.mast .audrow{ gap:16px !important; height:28px !important; font-size:11.5px !important; }
+  header.mast .audrow a{ color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; }
+  header.mast.scrolled .audrow a{ color:var(--ink, #2A1F1A) !important; -webkit-text-fill-color:var(--ink, #2A1F1A) !important; }
+}
+
+/* the rule under the hero headline: removed, as asked. Everything else in the
+   hero stays exactly as the deployed site has it. */
+section.hero h1 em.hl{
+  background-image:none !important; text-decoration:none !important;
+  border-bottom:0 !important; padding-bottom:0 !important;
+}
+
+/* the header's glass must cover both rows it now holds */
+header.mast{ height:auto !important; }
+header.mast.scrolled{ height:auto !important; }
+header.mast .wrap{ height:auto !important; min-height:60px !important; }
+@media (max-width:860px){
+  header.mast{ height:auto !important; }
+  header.mast .wrap{ min-height:56px !important; }
+}
+
+/* the hero scroll cue: removed. Nothing else in the hero moves. */
+section.hero .scr, section.hero #scrCue, section.hero .mouse{ display:none !important; }
+
+/* one bar: the audience links, the nav and the tools share a single line */
+header.mast .wrap{ gap:14px !important; flex-wrap:nowrap !important; }
+header.mast .brand .wm{ font-size:18px !important; }
+header.mast .audrow{ gap:10px !important; font-size:11.5px !important; white-space:nowrap !important; align-self:center !important; height:auto !important; }
+header.mast .mnav{ gap:12px !important; }
+header.mast .mnav .nl{ font-size:13.5px !important; }
+header.mast .macts{ gap:8px !important; flex:0 0 auto !important; }
+header.mast .btn-login{ padding:0 14px !important; font-size:13px !important; }
+@media (max-width:860px){
+  header.mast .audrow{ display:none !important; }
+  header.mast .mnav{ display:none !important; }
+  header.mast .wrap{ gap:10px !important; }
+  header.mast .macts{ flex:1 1 auto !important; justify-content:flex-end !important; gap:6px !important; }
+}
+
+/* the language switch is a control, not a label: a solid pill with ink in it,
+   so it reads on the brightest and the darkest frame alike */
+header.mast:not(.scrolled) .macts .u-lang{
+  background:var(--c-paper-1000, #FFFFFF) !important;
+  color:var(--crim, #795547) !important;
+  -webkit-text-fill-color:var(--crim, #795547) !important;
+  border-color:transparent !important;
+  text-shadow:none !important;
+}
+header.mast.scrolled .macts .u-lang{
+  background:transparent !important;
+  color:var(--crim, #795547) !important;
+  -webkit-text-fill-color:var(--crim, #795547) !important;
+  border-color:var(--crim, #795547) !important;
+  text-shadow:none !important;
+}
+
+/* desktop keeps the deployed two rows: audience line above, then the bar */
+@media (min-width:861px){
+  header.mast .wrap{ flex-wrap:wrap !important; gap:0 22px !important; }
+  header.mast .audrow{
+    order:-1; flex:0 0 100% !important; justify-content:center !important;
+    gap:26px !important; font-size:12.5px !important; height:30px !important; margin:0 !important;
+  }
+  header.mast .brand{ order:0 !important; }
+  header.mast .brand .wm{ font-size:20px !important; }
+  header.mast .mnav{ order:1 !important; gap:18px !important; }
+  header.mast .mnav .nl{ font-size:14.5px !important; }
+  header.mast .macts{ order:2 !important; gap:10px !important; }
+  header.mast .btn-login{ padding:0 20px !important; font-size:14px !important; }
+}
+/* the audience line sits at the very top of the frame, where the sky is
+   brightest: it carries a heavier glyph shadow than the row below it */
+header.mast .audrow a{
+  text-shadow:0 1px 3px rgba(0,0,0,.95), 0 0 9px rgba(0,0,0,.85), 0 0 16px rgba(0,0,0,.55) !important;
+  font-weight:700 !important;
+}
+/* the audience links are labels on the film: white with the glyph shadow */
+header.mast .audrow a{
+  color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+  text-shadow:0 1px 3px rgba(0,0,0,.95), 0 0 9px rgba(0,0,0,.85) !important;
+  font-weight:700 !important;
+}
+header.mast.scrolled .audrow a{
+  color:var(--c-ink-100, #2A1F1A) !important; -webkit-text-fill-color:var(--c-ink-100, #2A1F1A) !important;
+  text-shadow:none !important;
+}
+
+/* course selection: a cart, in the site's own language */
+.ccard[role="button"]{ cursor:pointer; }
+.ccard.sel{ outline:2px solid var(--crim,#795547); outline-offset:2px; }
+.ccard[data-full="1"]{ cursor:not-allowed; }
+.uv-cartbar{
+  position:fixed; inset-inline:0; bottom:0; z-index:90; display:none; align-items:center; gap:16px;
+  padding:12px 20px; background:var(--c-ink-100,#2A1F1A); color:#fff; font-size:14px; font-weight:600;
+  box-shadow:0 -10px 30px -18px rgba(0,0,0,.55);
+}
+.uv-cartbar.on{ display:flex; }
+.uv-cartbar .uvc-n{ font-weight:800; }
+.uv-cartbar .uvc-c{ opacity:.75; font-size:12.5px; }
+.uv-cartbar .uvc-go{ margin-inline-start:auto; background:var(--crim,#795547); color:#fff; border:0;
+  border-radius:99px; padding:10px 20px; font-weight:800; font-size:14px; cursor:pointer; }
+.uv-cartbar .uvc-clr{ background:transparent; color:#fff; border:1px solid rgba(255,255,255,.5);
+  border-radius:99px; padding:9px 16px; font-weight:700; font-size:13px; cursor:pointer; }
+@media (max-width:700px){ .uv-cartbar{ flex-wrap:wrap; font-size:13px; gap:10px; } .uv-cartbar .uvc-c{ display:none; } }
+
+/* ---- 861-900: the only band where the mast is still in the flow and the film
+   starts below it, so a transparent bar there is white type on the page colour.
+   (From 901px up the mast is fixed over the film and the transparent bar is
+   correct, so this stops at 900.) The bar takes the same paper surface and ink
+   labels it already wears once scrolled. Nothing moves. ---- */
+@media (min-width:861px) and (max-width:900px){
+  html body:has(#hero.hero-a) header.mast:not(.scrolled){
+    background:var(--surface,#FDFCFB) !important;
+    -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+    border-bottom:1px solid var(--line,rgba(42,31,26,.14)) !important;
+    box-shadow:none !important;
+  }
+  html body:has(#hero.hero-a) header.mast:not(.scrolled) .mnav .nl,
+  html body:has(#hero.hero-a) header.mast:not(.scrolled) .mnav .nl span,
+  html body:has(#hero.hero-a) header.mast:not(.scrolled) .mnav .nl bdi,
+  html body:has(#hero.hero-a) header.mast:not(.scrolled) .brand .wm,
+  html body:has(#hero.hero-a) header.mast:not(.scrolled) .brand .wm b,
+  html body:has(#hero.hero-a) header.mast:not(.scrolled) .brand .wm span,
+  html body:has(#hero.hero-a) header.mast:not(.scrolled) .audrow a,
+  html body:has(#hero.hero-a) header.mast:not(.scrolled) .mbtn{
+    color:var(--ink,#2A1F1A) !important; -webkit-text-fill-color:var(--ink,#2A1F1A) !important;
+  }
+  html body:has(#hero.hero-a) header.mast:not(.scrolled) .mnav .nl svg,
+  html body:has(#hero.hero-a) header.mast:not(.scrolled) .mbtn svg{ stroke:var(--ink,#2A1F1A) !important; }
+  html body:has(#hero.hero-a) header.mast:not(.scrolled) .brand img{ filter:none !important; }
+  html body:has(#hero.hero-a) header.mast:not(.scrolled) .sicon{
+    color:var(--ink,#2A1F1A) !important; border-color:rgba(42,31,26,.18) !important;
+  }
+  html body:has(#hero.hero-a) header.mast:not(.scrolled) .sicon svg{ stroke:var(--ink,#2A1F1A) !important; }
+  html body:has(#hero.hero-a) header.mast:not(.scrolled) .macts .u-lang{
+    background:transparent !important; color:var(--crim,#795547) !important;
+    border:1px solid rgba(121,85,71,.45) !important;
+  }
+  html body:has(#hero.hero-a) header.mast:not(.scrolled) .btn-login{
+    background:var(--crim,#795547) !important; color:#fff !important;
+  }
+}

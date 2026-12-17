@@ -1,0 +1,191 @@
+@import url('uv-states.css');
+@import url('uv-rtl.css');
+/* ============================================================
+   UniVerse foundation - rhythm, container, colour tokens
+   Loaded from uv-type.css, so it still rides the one link.
+   ============================================================ */
+:root{
+  /* one brand, one accent, five neutrals */
+  --uv-brand:var(--c-brass-300-2);      /* brand: text-safe, 5.30:1 on cream */
+  --uv-accent:var(--c-brass-500);     /* accent: fills, rules, hairlines only, never text */
+  --uv-ink:var(--c-ink-150);        /* neutral 1: 14.39:1 */
+  --uv-ink2:var(--c-bark-200-5);       /* neutral 2: 10.23:1 */
+  --uv-mut:var(--c-clay-350-2);        /* neutral 3: secondary text, 6.08:1 on cream */
+  --uv-line:var(--c-sand-800-3);       /* neutral 4 */
+  --uv-surface:var(--c-sand-1000-2);    /* neutral 5: card surface */
+  --uv-alt:var(--c-sand-900-9);        /* alternating band (warm equivalent of var(--c-paper-950-18)) */
+  --uv-gutter:24px;
+}
+/* container: one content width sitewide */
+.wrap{max-width:1280px!important;padding-inline:var(--uv-gutter)!important}
+/* section rhythm: 80 desktop, 48 mobile; callout bands 32; CTA band 50/40 */
+section:not(.phead):not(.hero):not(#hero):not(.cta-band){padding-block:80px!important}
+section.cta-band{padding-block:50px!important}
+@media(max-width:760px){
+  :root{--uv-gutter:16px}
+  section:not(.phead):not(.hero):not(#hero):not(.cta-band){padding-block:48px!important}
+  section.cta-band{padding-block:40px!important}
+}
+/* alternating surface instead of drawn dividers (every second content section) */
+body>section:nth-of-type(even):not(.phead):not(.hero):not(.cta-band):not(#audbar):not([class*=audbar]):not(.sys):not(#numbers):not(.mband){background:var(--uv-alt)!important}
+/* contrast fixes: nothing lighter than --uv-mut carries text on a light surface */
+#history .tl-item .yr{color:var(--uv-brand)!important}
+.stat b{color:var(--uv-brand)!important}
+#uvChat .uv-ht small,#uvChat .uv-foot{color:var(--uv-mut)!important}
+#uvChat .uv-form input::placeholder{color:var(--uv-mut)!important}
+
+/* ------------------------------------------------------------
+   Component fixes that belong to the shared layer
+   ------------------------------------------------------------ */
+/* section-head rule: one token. Was an inline 2px var(--ink) on 58 pages. */
+.sec-h{border-bottom:2px solid var(--uv-ink)}
+
+/* The scroll reveal is an enhancement: with scripting off, or when the
+   observer never runs, the content is visible and readable, never at 0. */
+@media (scripting:none){.rv{opacity:1!important;transform:none!important}#intro{display:none!important}
+  html:not(.go) section.hero .h-in,html:not(.go) section.hero .hui,html:not(.go) .hghost,html:not(.go) .mast,html:not(.go) .alert,html:not(.go) #prog{opacity:1!important;animation:none!important}
+  .lm,.li,section.hero .h-in{transform:none!important}
+  section.hero .hghost{display:none!important}}
+
+/* Highlighted row inside a divided list: the band has rounded corners and
+   negative side margins, so the divider on the row above showed through
+   the corner as a stub. The neighbour gives up its divider instead. */
+.adm-cal .cal-row:has(+ .cal-row.near){border-bottom:0}
+
+/* the empty state is created hidden, so the reveal observer never sees it;
+   it must be opaque the moment a filter shows it */
+.nw-empty{opacity:1!important;transform:none!important}
+
+/* 390 clipping: the GPA row had a 42px input and 42px selects. Name takes its own
+   row; hours, grade and delete share the second. */
+@media(max-width:560px){
+  .gpa-row{grid-template-columns:1fr 1fr 44px!important}
+  .gpa-row>.field:first-child{grid-column:1/-1}
+}
+
+/* ============================================================
+   Tables and dense lists
+   16px body, 52px+ rows, 14x16 cells, header on the surface tint at 600
+   with a 2px brand rule, numbers tabular and end-aligned.
+   ============================================================ */
+body table :is(td,th),body table td.c,body table td.n,body table td.h,body table th.c{font-size:16px!important;line-height:1.5!important}
+body table:not(.zz) td{padding:14px 16px}
+body table th{font-weight:600!important;background:var(--uv-alt)!important;color:var(--uv-ink);
+  border-bottom:2px solid var(--uv-brand)!important;letter-spacing:0}
+body table:not(.zz) th{padding:14px 16px}
+body table td.h,body table td.num,body table td.n.num,body table td.tot{text-align:end;font-variant-numeric:tabular-nums}
+@media(min-width:821px){body table tbody tr,body table tr:has(>td){height:52px}}
+@media(max-width:700px){
+  .tblw{overflow:visible}
+  .tblw table.uv-stack,.tblw table.uv-stack tbody,.tblw table.uv-stack tr,.tblw table.uv-stack td{display:block;width:auto!important}
+  .tblw table.uv-stack{border:0;background:none;box-shadow:none}
+  .tblw table.uv-stack thead,.tblw table.uv-stack tr:has(>th){display:none}
+  .tblw table.uv-stack tr{height:auto!important;background:var(--uv-surface);border:1px solid var(--uv-line);border-radius:8px;padding:6px 16px;margin:0 0 12px}
+  .tblw table.uv-stack td{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0!important;
+    border:0!important;border-bottom:1px solid var(--uv-line)!important;text-align:end!important;background:none!important}
+  .tblw table.uv-stack td:last-child{border-bottom:0!important}
+  .tblw table.uv-stack td::before{content:attr(data-l);font-weight:600;color:var(--uv-mut);text-align:start;flex:none;max-width:45%}
+}
+
+/* ============================================================
+   Cards: 8px radius, 24px padding, flat at rest, lift on hover.
+   ============================================================ */
+.fac-card,.ccard,.vm-card,.tl-item,.lead-card,.pf-c,.scard,.vtool,.sc,.dcard,.al-card,.ct-card,.rc-card,.pub,.db-card,.qr-card,.fi-card,.fig,.tk-col,.nw-card,.qac,.fc2,.evc,.step,.gpass,.mg-c,.acr-row,.adm-cal{border-radius:8px!important;box-shadow:none!important}
+.fac-card,.ccard,.vm-card,.tl-item,.lead-card,.pf-c,.scard,.vtool,.sc,.dcard,.al-card,.ct-card,.rc-card,.pub,.db-card,.qr-card,.fi-card,.fig,.tk-col{padding:24px!important}
+.nw-card .bd{padding:24px!important}
+.nw-card .ph,.nw-card .ph::after{border-radius:0!important}
+.fac-card,.ccard,.vm-card,.tl-item,.lead-card,.pf-c,.scard,.vtool,.sc,.dcard,.al-card,.ct-card,.rc-card,.pub,.db-card,.qr-card,.fi-card,.fig,.tk-col,.nw-card,.qac,.fc2,.evc,.step,.gpass,.mg-c,.acr-row,.adm-cal{transition:transform var(--uv-t-card,250ms) var(--uv-ease,ease-in-out),box-shadow var(--uv-t-card,250ms) var(--uv-ease,ease-in-out),border-color var(--uv-t-card,250ms) var(--uv-ease,ease-in-out)}
+:is(.fac-card,.ccard,.vm-card,.tl-item,.lead-card,.pf-c,.scard,.vtool,.sc,.dcard,.al-card,.ct-card,.rc-card,.pub,.db-card,.qr-card,.fi-card,.fig,.tk-col,.nw-card,.qac,.fc2,.evc,.step,.gpass,.mg-c,.acr-row,.adm-cal):hover{transform:translateY(-3px);box-shadow:0 4px 12px var(--c-ink-0-a12)!important;border-color:var(--uv-accent)}
+:is(.adm-cal,.step,.tl-item,.fig,.tk-col,.lead-card,.acr-row):hover{transform:none;box-shadow:none!important;border-color:inherit}
+
+/* Course card: one tag only. Seat status stays the pill and leads the card;
+   department, hours, level and prerequisite become a plain meta line. */
+.ccard .meta{display:block;margin-top:10px;line-height:1.7}
+.ccard .meta .chip.crim,.ccard .meta .chip.gold,.ccard .meta .chip.teal{display:flex;width:fit-content;margin-bottom:8px}
+.ccard .meta .chip:not(.crim):not(.gold):not(.teal){display:inline!important;background:none!important;border:0!important;padding:0!important;
+  margin-inline-end:16px;color:var(--uv-mut)!important;font-size:14px!important;font-weight:400!important;white-space:normal;unicode-bidi:isolate}
+.ccard{display:flex;flex-direction:column}
+.ccard .meta{display:flex;flex-direction:column;align-items:flex-start}
+.ccard .meta .chip:not(.crim):not(.gold):not(.teal){display:inline-block!important;order:1;margin-inline-end:0;margin-bottom:2px}
+.ccard .meta .chip.crim,.ccard .meta .chip.gold,.ccard .meta .chip.teal{order:0}
+.ccard .code{align-self:flex-start}
+
+/* contrast: photo page-heads. Darken the top edge (where crumb sits) with an inset shade, no pseudo-element */
+.phead.uvdh{box-shadow:inset 0 150px 110px -60px var(--c-ink-100-a62)}
+.phead.uvdh .crumb a,.phead.uvdh .crumb span{color:var(--c-sand-900-6)}
+.phead.uvdh .crumb a:hover{color:var(--c-paper-1000)}
+.phead.uvdh .crumb b{color:var(--c-clay-800-7)}
+.ft-note{color:var(--c-clay-600-5)!important}
+input::placeholder,textarea::placeholder{color:var(--c-clay-400-2)}
+.ft-note{opacity:1!important}
+section.sys .ovl{color:var(--c-brass-650-2)}
+html[dir=rtl] section.sys li{color:var(--c-bark-300-2)}
+
+/* cards: one tag, date lives in the meta line */
+.dbadge,.dchip{display:none!important}
+/* programs: apply link is the card's primary target, calc link and compare stay clickable above it */
+.pf-c{position:relative}
+.pf-c .pf-lk.fill::after{content:'';position:absolute;inset:0;z-index:1}
+.pf-c .pf-lk:not(.fill),.pf-c .pf-cmp{position:relative;z-index:2}
+/* course cards: status pill on its own row, plain meta items wrap two or more per line */
+.ccard .meta{flex-direction:row!important;flex-wrap:wrap;align-items:center;column-gap:16px;row-gap:2px}
+.ccard .meta .chip.crim,.ccard .meta .chip.gold,.ccard .meta .chip.teal{flex:0 0 auto;margin-inline-end:auto}
+.ccard .meta .chip.crim::after,.ccard .meta .chip.gold::after,.ccard .meta .chip.teal::after{content:none}
+.ccard .meta .chip:not(.crim):not(.gold):not(.teal){flex:0 1 auto}
+.nit .nmeta .dt,.nw-card .nmeta .dt{display:inline!important}
+.nit .nmeta{flex-wrap:wrap;row-gap:2px}
+.nit .nmeta .cat,.nit .nmeta .dt,.nit .nmeta .rt{white-space:nowrap}
+
+/* dashboard weekly timetable: stacked cards under 700px, empty slots hidden */
+@media(max-width:700px){
+  .db-tw{overflow:visible}
+  .db-sched{min-width:0!important;border:0}
+  .db-sched,.db-sched tbody,.db-sched tr,.db-sched td,.db-sched th{display:block;width:auto!important}
+  .db-sched thead{display:none}
+  .db-sched tr{background:var(--uv-surface);border:1px solid var(--uv-line);border-radius:8px;padding:6px 16px;margin:0 0 12px}
+  .db-sched tbody th{border:0!important;background:none!important;text-align:start;padding:10px 0!important;font-weight:600;border-bottom:2px solid var(--uv-brand,var(--c-bark-200))!important}
+  .db-sched td{border:0!important;border-bottom:1px solid var(--uv-line)!important;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0!important;text-align:end}
+  .db-sched td:last-child{border-bottom:0!important}
+  .db-sched td:empty{display:none}
+  .db-sched td[data-l]::before{content:attr(data-l);color:var(--uv-mut);font-weight:400}
+}
+@media(max-width:700px){.db-sched tr,.db-sched td,.db-sched th{height:auto!important;min-height:0!important}.db-sched td b{flex:none}}
+/* lightbox: prev sits at the start edge, next at the end edge, glyphs point outward */
+.lb .lb-p{inset-inline-start:18px!important;inset-inline-end:auto!important}
+.lb .lb-n{inset-inline-end:18px!important;inset-inline-start:auto!important}
+
+/* EN index: dark system cards and facts band */
+html[dir=ltr] section.sys li{color:var(--c-sand-800-7)}
+html[dir=ltr] section.sys .tag,html[dir=ltr] .fnum{color:var(--c-brass-650-2)}
+html[dir=ltr] .fct{color:var(--c-clay-750-7)}
+.nmeta.on-img .dt,.nmeta.on-img .rt{color:var(--c-sand-900-6)!important}
+.st-tag{color:var(--c-brass-350-3)}
+.step .n{-webkit-text-stroke:1.5px var(--c-brass-300-2)!important}
+.srch-in input::placeholder{color:var(--c-clay-400-2)!important;opacity:1!important}
+/* rule-under-heading: always in flow, never over glyphs */
+.phead h1::after{margin-top:24px!important}
+section.hero h1 em.hl{padding-bottom:24px!important;background-position:0 100%!important}
+section.hero h1.h-in{padding-bottom:20px!important}
+
+/* ---- inner-page banner: the page's own written intro, restored ----
+   v11 (v40) hid .phead .lede site-wide to get a one-line banner. Every inner
+   page already carries a hand-written intro; showing it is what makes the
+   banners differ from each other. Colours follow the two banner variants. */
+.phead .lede{display:block!important;font-size:16.5px!important;line-height:1.9!important;
+  max-width:62ch!important;margin:16px 0 0!important;color:var(--mut)!important}
+.phead.uvdh .lede{color:var(--c-sand-900-18)!important;text-shadow:0 1px 14px var(--c-ink-50-a55-5)}
+@media(max-width:760px){
+  /* no line clamp: the English intros are ~1.5x longer than the Arabic ones, and a
+     clamped intro would make the same page read differently in the two languages */
+  .phead p.lede{font-size:14.5px!important;line-height:1.8!important;margin-top:10px!important;display:block!important}
+}
+/* latin system mark inside an Arabic h1: a deliberate secondary mark, not a stray word */
+.phead h1 .latin{font-size:.4em!important;color:var(--c-clay-750-9)!important;letter-spacing:.01em;
+  vertical-align:.1em;font-weight:600}
+.phead:not(.uvdh) h1 .latin{color:var(--mut)!important}
+/* "نسخة عرض توضيحية" is a note, not a button: it must not read as the page CTA */
+.pv-badge{display:inline-flex!important;align-items:center;gap:8px;margin:18px 0 0!important;
+  background:transparent!important;border:1px solid var(--c-paper-1000-a42)!important;border-radius:6px!important;
+  color:var(--c-sand-900-9)!important;font-size:12px!important;font-weight:600!important;padding:6px 12px!important;
+  box-shadow:none!important;backdrop-filter:none!important}
+.pv-badge svg{width:14px;height:14px;flex:none;opacity:.85}

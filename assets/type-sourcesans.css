@@ -1,0 +1,14 @@
+/* Latin typeface: Source Sans 3 (self-hosted, variable 200-900).
+   Declares the same family name the pages already ask for ("SG"), so every page
+   picks it up with no per-page edit. Delete this <link> to go back to Space Grotesk. */
+@font-face{
+  font-family:'SG';
+  src:url(fonts/SourceSans3.woff2) format('woff2');
+  font-weight:200 900;
+  font-style:normal;
+  font-display:swap;
+}
+/* Source Sans 3 is narrower with a smaller x-height than Space Grotesk:
+   ease the tight display tracking and give body copy a touch more air. */
+h1,h2,h3,.hero h1,.sec h2,.ph h1,.phead h1{letter-spacing:-.005em}
+p,li,.lede,.nl{letter-spacing:0}
